@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Projects - LinXel Technologies</title>
+  <style>
+    :root {
+      --primary-pink: #e91e63;
+      --accent-orange: #ff9800;
+      --soft-pink: #fce4ec;
+      --white: #ffffff;
+      --dark-text: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--dark-text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(233, 30, 99, 0.1);
+    }
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      color: var(--primary-pink);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--dark-text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--primary-pink);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .bar {
+      height: 3px;
+      width: 25px;
+      background-color: var(--primary-pink);
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    /* Hero */
+    .projects-hero {
+      background: var(--soft-pink);
+      padding: 7rem 2rem 3rem;
+      text-align: center;
+    }
+
+    .projects-hero h1 {
+      color: var(--primary-pink);
+      font-size: 2.5rem;
+    }
+
+    .projects-hero p {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Projects */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.1);
+      transition: transform 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary-pink), var(--accent-orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 3rem;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+    .project-content h3 {
+      color: var(--primary-pink);
+      margin-bottom: 1rem;
+    }
+
+    .features-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+    .features-list li {
+      margin-bottom: 0.5rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .features-list li:before {
+      content: "✓";
+      color: var(--accent-orange);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .tech-tag {
+      background: var(--soft-pink);
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      color: var(--primary-pink);
+      border: 1px solid var(--primary-pink);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--soft-pink);
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 2px solid var(--primary-pink);
+      margin-top: 3rem;
+    }
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+    footer a {
+      color: var(--primary-pink);
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: var(--accent-orange);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: var(--white);
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .nav-links a {
+        padding: 1rem 0;
+      }
+      .projects-hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="logo">LinXel Technologies</div>
+      <div class="hamburger" id="hamburger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="projects-hero">
+    <div class="container">
+      <h1>Our Innovations & Projects</h1>
+      <p>Cutting-edge solutions driving digital transformation across East Africa.</p>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="container">
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-image">⚡</div>
+        <div class="project-content">
+          <h3>Smart Power Management System (SPMS)</h3>
+          <p>An intelligent energy optimization system that automates and optimizes energy use in homes and businesses.</p>
+          <ul class="features-list">
+            <li>Reduces energy waste by up to 40%</li>
+            <li>Real-time monitoring and analytics</li>
+            <li>IoT-enabled smart panels and sensors</li>
+            <li>Mobile app integration</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">IoT</span>
+            <span class="tech-tag">Cloud Computing</span>
+            <span class="tech-tag">Mobile App</span>
+            <span class="tech-tag">Data Analytics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">🏥</div>
+        <div class="project-content">
+          <h3>eHealth Monitoring Tool</h3>
+          <p>A comprehensive digital health platform for tracking, managing, and analyzing health-related data.</p>
+          <ul class="features-list">
+            <li>Remote patient monitoring</li>
+            <li>Health data analytics</li>
+            <li>Multi-user support for clinics</li>
+            <li>Secure cloud storage</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">Web Platform</span>
+            <span class="tech-tag">Data Security</span>
+            <span class="tech-tag">Cloud Storage</span>
+            <span class="tech-tag">Real-time Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>📞 <a href="tel:+256791724483">+256 791724483</a> | 📧 <a href="mailto:linxeltech@gmail.com">linxeltech@gmail.com</a></p>
+    <p>&copy; 2025 LinXel Technologies. All Rights Reserved.</p>
+    <p>Follow us on 
+      <a href="#">LinkedIn</a> | 
+      <a href="#">Twitter</a> | 
+      <a href="#">Facebook</a>
+    </p>
+  </footer>
+
+  <!-- Script for Hamburger Menu -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

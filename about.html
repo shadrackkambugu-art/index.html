@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - LinXel Technologies</title>
+  <style>
+    :root {
+      --primary-pink: #e91e63;
+      --accent-orange: #ff9800;
+      --soft-pink: #fce4ec;
+      --white: #ffffff;
+      --dark-text: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      color: var(--dark-text);
+      background: var(--white);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(233, 30, 99, 0.1);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      color: var(--primary-pink);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--dark-text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-pink);
+    }
+
+    /* Hamburger menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .bar {
+      height: 3px;
+      width: 25px;
+      background-color: var(--primary-pink);
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    /* Hero */
+    .about-hero {
+      background: var(--soft-pink);
+      padding: 6rem 2rem 2rem;
+      margin-top: 70px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .mission-vision {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.1);
+      border-left: 5px solid var(--accent-orange);
+    }
+
+    .card h3 {
+      color: var(--primary-pink);
+      margin-bottom: 1rem;
+    }
+
+    /* Team Section */
+    .team-section {
+      padding: 4rem 2rem;
+      background: var(--white);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .team-member {
+      text-align: center;
+      background: var(--soft-pink);
+      border-radius: 15px;
+      padding: 2rem 1.5rem;
+      transition: 0.3s;
+    }
+
+    .team-member:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .member-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--accent-orange);
+    }
+
+    .member-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-member h3 {
+      color: var(--primary-pink);
+      margin-bottom: 0.3rem;
+    }
+
+    .team-member p.role {
+      color: var(--accent-orange);
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+    }
+
+    .team-member p.description {
+      font-size: 0.95rem;
+      color: var(--dark-text);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--soft-pink);
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 2px solid var(--primary-pink);
+      margin-top: 3rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    footer a {
+      color: var(--primary-pink);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent-orange);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 1rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="logo">LinXel Technologies</div>
+
+      <div class="hamburger" id="hamburger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="about-hero">
+    <div class="container">
+      <h1 style="color: var(--primary-pink);">About LinXel Technologies</h1>
+      <p style="margin-top: 1rem; font-size: 1.1rem;">
+        A Ugandan-based electronics and digital solutions company founded to provide affordable,
+        innovative, and sustainable ICT systems for businesses and communities.
+      </p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="mission-vision">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To innovate affordable and sustainable digital solutions for businesses and communities.</p>
+      </div>
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To be East Africa's leading provider of smart electronic systems and ICT services.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Our Objectives</h3>
+      <ul style="list-style: none; margin-top: 1rem;">
+        <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+          <span style="color: var(--accent-orange); position: absolute; left: 0;">▶</span>
+          Develop user-friendly smart systems
+        </li>
+        <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+          <span style="color: var(--accent-orange); position: absolute; left: 0;">▶</span>
+          Provide reliable maintenance and support
+        </li>
+        <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+          <span style="color: var(--accent-orange); position: absolute; left: 0;">▶</span>
+          Promote ICT literacy and innovation
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+      <h2 style="text-align: center; color: var(--primary-pink);">Leadership</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-photo">
+            <img src="images/shadrak.jpg" alt="Kambugu Shadrack">
+          </div>
+          <h3>Kambugu Shadrack</h3>
+          <p class="role">Chief Executive Officer</p>
+          <p class="description">
+            Shadrack is the visionary founder and CEO of LinXel Technologies. With a passion for sustainable innovation,
+            he leads the company’s mission to revolutionize ICT solutions across East Africa.
+          </p>
+        </div>
+
+        <div class="team-member">
+          <div class="member-photo">
+            <img src="images/monica1.jpg" alt="Kayitesi Monica">
+          </div>
+          <h3>Kayitesi Monica</h3>
+          <p class="role">Chief Operations Officer</p>
+          <p class="description">
+            Monica oversees operations and strategy execution. Her leadership ensures that LinXel delivers consistent,
+            high-quality digital solutions that drive client success.
+          </p>
+        </div>
+
+        <div class="team-member">
+          <div class="member-photo">
+            <img src="images/rose.jpg" alt="Namulema Rose">">
+          </div>
+          <h3>Namulema Rose</h3>
+          <p class="role">Head of Engineering</p>
+          <p class="description">
+            Rose leads the engineering and product development team. He is dedicated to building innovative, scalable,
+            and user-friendly technologies for a smarter tomorrow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>📞 <a href="tel:+256791724483">+256 791724483</a> | 📧 <a href="mailto:linxeltech@gmail.com">linxeltech@gmail.com</a></p>
+    <p>&copy; 2025 LinXel Technologies. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

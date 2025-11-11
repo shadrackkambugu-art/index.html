@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Projects - LinXel Technologies</title>
+  <style>
+    :root {
+      --primary-pink: #e91e63;
+      --accent-orange: #ff9800;
+      --soft-pink: #fce4ec;
+      --white: #ffffff;
+      --dark-text: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--dark-text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(233, 30, 99, 0.1);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      color: var(--primary-pink);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--dark-text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-pink);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .bar {
+      height: 3px;
+      width: 25px;
+      background-color: var(--primary-pink);
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    /* Hero */
+    .projects-hero {
+      background: var(--soft-pink);
+      padding: 7rem 2rem 3rem;
+      text-align: center;
+    }
+
+    .projects-hero h1 {
+      color: var(--primary-pink);
+      font-size: 2.5rem;
+    }
+
+    .projects-hero p {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* About/Welcome Section */
+    .welcome-section {
+      text-align: center;
+      padding: 3rem 2rem;
+      background-color: #fff;
+    }
+
+    .welcome-section h2 {
+      color: var(--primary-pink);
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .welcome-section p {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Projects */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    .project-content h3 {
+      color: var(--primary-pink);
+      margin-bottom: 1rem;
+    }
+
+    .features-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .features-list li {
+      margin-bottom: 0.5rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .features-list li:before {
+      content: "✓";
+      color: var(--accent-orange);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tech-tag {
+      background: var(--soft-pink);
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      color: var(--primary-pink);
+      border: 1px solid var(--primary-pink);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--soft-pink);
+      padding: 2rem 1rem;
+      text-align: center;
+      margin-top: 4rem;
+      border-top: 2px solid var(--primary-pink);
+    }
+
+    footer h3 {
+      color: var(--primary-pink);
+      margin-bottom: 1rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    footer a {
+      color: var(--primary-pink);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent-orange);
+    }
+
+    .footer-links {
+      margin: 1rem 0;
+    }
+
+    .footer-links a {
+      margin: 0 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: var(--white);
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .nav-links a {
+        padding: 1rem 0;
+      }
+      .projects-hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="logo">LinXel Technologies</div>
+      <div class="hamburger" id="hamburger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="projects-hero">
+    <div class="container">
+      <h1>Our Innovations & Projects</h1>
+      <p>Empowering Africa with intelligent, secure, and scalable digital solutions.</p>
+    </div>
+  </section>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <h2>Welcome to LinXel Technologies</h2>
+    <p>
+      At LinXel Technologies, we are dedicated to building innovative digital products that enhance efficiency,
+      connectivity, and sustainability. Our team specializes in modern web applications, AI-powered systems, IoT
+      integrations, and enterprise solutions that shape the future of technology in Africa and beyond.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section class="container">
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-image"><img src="images/spms.jpg" alt="Smart Power Management" /></div>
+        <div class="project-content">
+          <h3>Smart Power Management System (SPMS)</h3>
+          <p>Optimize and automate energy usage in homes and businesses with real-time analytics.</p>
+          <ul class="features-list">
+            <li>IoT-enabled power control</li>
+            <li>Cloud data storage</li>
+            <li>Energy efficiency insights</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">IoT</span>
+            <span class="tech-tag">Cloud</span>
+            <span class="tech-tag">AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image"><img src="images/health.jpg" alt="Health Monitoring" /></div>
+        <div class="project-content">
+          <h3>eHealth Monitoring Tool</h3>
+          <p>Comprehensive health platform for clinics and patients with real-time data tracking.</p>
+          <ul class="features-list">
+            <li>Remote health tracking</li>
+            <li>Secure data encryption</li>
+            <li>Cross-platform support</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">Healthcare</span>
+            <span class="tech-tag">Cloud</span>
+            <span class="tech-tag">Web</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image"><img src="images/agritech.jpg" alt="Smart Agriculture" /></div>
+        <div class="project-content">
+          <h3>Smart Agriculture System</h3>
+          <p>AI-driven monitoring tools to enhance productivity in modern agriculture.</p>
+          <ul class="features-list">
+            <li>Soil and weather data tracking</li>
+            <li>Predictive analytics</li>
+            <li>Mobile dashboard for farmers</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">AI</span>
+            <span class="tech-tag">IoT</span>
+            <span class="tech-tag">Data Science</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image"><img src="images/fintech.jpg" alt="Fintech" /></div>
+        <div class="project-content">
+          <h3>Digital Finance Platform</h3>
+          <p>Empowering small businesses with smart, secure, and fast payment solutions.</p>
+          <ul class="features-list">
+            <li>Mobile payments</li>
+            <li>Real-time transactions</li>
+            <li>Financial reporting</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">Fintech</span>
+            <span class="tech-tag">Blockchain</span>
+            <span class="tech-tag">Security</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image"><img src="images/education.jpg" alt="E-learning" /></div>
+        <div class="project-content">
+          <h3>E-Learning Portal</h3>
+          <p>Interactive platform connecting learners and educators through smart technology.</p>
+          <ul class="features-list">
+            <li>Live virtual classrooms</li>
+            <li>Progress tracking</li>
+            <li>Gamified learning</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">EdTech</span>
+            <span class="tech-tag">Web</span>
+            <span class="tech-tag">Video</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image"><img src="images/security.jpg" alt="Cybersecurity" /></div>
+        <div class="project-content">
+          <h3>Cybersecurity Suite</h3>
+          <p>Protecting enterprises from digital threats through AI-driven defense systems.</p>
+          <ul class="features-list">
+            <li>Threat detection</li>
+            <li>Data encryption</li>
+            <li>Incident response dashboard</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">AI</span>
+            <span class="tech-tag">Cloud</span>
+            <span class="tech-tag">Security</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3>LinXel Technologies</h3>
+    <p>Innovating for a smarter, more connected Africa.</p>
+    <p>📞 <a href="tel:+254791724483">+254 791 724 483</a> | 📧 <a href="mailto:linxeltech@gmail.com">linxeltech@gmail.com</a></p>
+    <div class="footer-links">
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="services.html">Services</a> |
+      <a href="projects.html">Projects</a> |
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>
+      Follow us on 
+      <a href="#">LinkedIn</a> | 
+      <a href="#">Twitter</a> | 
+      <a href="#">Facebook</a>
+    </p>
+    <p>&copy; 2025 LinXel Technologies. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>
